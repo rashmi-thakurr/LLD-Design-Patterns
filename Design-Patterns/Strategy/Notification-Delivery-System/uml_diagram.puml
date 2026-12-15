@@ -1,0 +1,33 @@
+
+@startuml
+
+interface Notification_Channel {
+    +notify(recipient: string): void
+}
+
+class Email_Notification {
+    +notify(recipient_email: string): void
+}
+
+class SMS_Notification {
+    +notify(phone_number: string): void
+}
+
+class Push_Notification {
+    +notify(token: string): void
+}
+
+class Notification_Service {
+    -channel: Notification_Channel*
+    +set_notification_channel(newChannel: Notification_Channel*): void
+    +send_notification(recipient: string): void
+}
+
+Notification_Channel <|.. Email_Notification
+Notification_Channel <|.. SMS_Notification
+Notification_Channel <|.. Push_Notification
+
+Notification_Service --> Notification_Channel : uses
+
+@enduml
+
