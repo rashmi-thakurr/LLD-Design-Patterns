@@ -1,0 +1,36 @@
+
+@startuml
+
+interface PaymentMethod {
+    +pay(amount: int): void
+}
+
+class UPIPayment {
+    +pay(amount: int): void
+}
+
+class CreditCardPayment {
+    +pay(amount: int): void
+}
+
+class PaypalPayment {
+    +pay(amount: int): void
+}
+
+class Checkout {
+    -defaultUPI: UPIPayment
+    -payment_method: PaymentMethod*
+    +Checkout()
+    +setPaymentMethod(newMethod: PaymentMethod*): void
+    +process_payment(amount: int): void
+}
+
+PaymentMethod <|.. UPIPayment
+PaymentMethod <|.. CreditCardPayment
+PaymentMethod <|.. PaypalPayment
+
+Checkout *-- UPIPayment : defaultUPI
+Checkout --> PaymentMethod : payment_method
+
+@enduml
+
