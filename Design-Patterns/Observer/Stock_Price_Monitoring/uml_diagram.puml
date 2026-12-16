@@ -1,0 +1,44 @@
+
+@startuml
+title Stock Price Notification System - Observer Pattern
+
+interface ISubject {
+    +getName(): string
+    +addSubscriber(s: ISubscriber): void
+    +removeSubscriber(s: ISubscriber): void
+    +notifySubscribers(): void
+}
+
+interface ISubscriber {
+    +update(s: ISubject, price: int): void
+}
+
+class Stock {
+    -name: string
+    -price: int
+    -subscribers: vector<ISubscriber*>
+
+    +getName(): string
+    +set_name(n: string): void
+    +addSubscriber(s: ISubscriber): void
+    +removeSubscriber(s: ISubscriber): void
+    +notifySubscribers(): void
+    +update_price(new_price: int): void
+}
+
+class Investor {
+    -name: string
+    -stocks: unordered_map<ISubject*, int>
+
+    +update(s: ISubject, price: int): void
+    +set_name(n: string): void
+}
+
+Stock ..|> ISubject
+Investor ..|> ISubscriber
+
+Stock "1" o-- "0..*" ISubscriber : subscribers
+Investor ..> ISubject : tracks stock prices
+
+@enduml
+
