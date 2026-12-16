@@ -1,0 +1,38 @@
+
+@startuml
+
+interface IObserver {
+    +update(newVideo: const string&)
+}
+
+interface ISubject {
+    +notifySubscribers(newVideo: const string&)
+    +addObserver(observer: IObserver*)
+    +removeObserver(observer: IObserver*)
+}
+
+class ChannelA {
+    +update(newVideo: const string&)
+}
+
+class ChannelB {
+    +update(newVideo: const string&)
+}
+
+class ChannelC {
+    -observers: vector<IObserver*>
+    +addObserver(observer: IObserver*)
+    +removeObserver(observer: IObserver*)
+    +notifySubscribers(newVideo: const string&)
+    +addVideo(newVideo: const string&)
+}
+
+IObserver <|.. ChannelA
+IObserver <|.. ChannelB
+
+ISubject <|.. ChannelC
+
+ChannelC "1" o-- "0..*" IObserver : subscribers
+
+@enduml
+
