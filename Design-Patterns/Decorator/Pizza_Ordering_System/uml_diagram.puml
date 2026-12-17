@@ -1,0 +1,68 @@
+
+@startuml
+
+abstract class Pizza {
+    +getDescription() : string
+    +cost() : double
+}
+
+abstract class Toppings {
+    #basePizza : Pizza*
+    +Toppings(b : Pizza*)
+    +getDescription() : string
+    +cost() : double
+}
+
+class Margharita {
+    +getDescription() : string
+    +cost() : double
+}
+
+class VegDelight {
+    +getDescription() : string
+    +cost() : double
+}
+
+class FarmHouse {
+    +getDescription() : string
+    +cost() : double
+}
+
+class Cheese {
+    +Cheese(b : Pizza*)
+    +getDescription() : string
+    +cost() : double
+}
+
+class Olives {
+    +Olives(b : Pizza*)
+    +getDescription() : string
+    +cost() : double
+}
+
+class Jalapenos {
+    +Jalapenos(b : Pizza*)
+    +getDescription() : string
+    +cost() : double
+}
+
+class Mushrooms {
+    +Mushrooms(b : Pizza*)
+    +getDescription() : string
+    +cost() : double
+}
+
+Pizza <|-- Toppings
+Pizza <|-- Margharita
+Pizza <|-- VegDelight
+Pizza <|-- FarmHouse
+
+Toppings <|-- Cheese
+Toppings <|-- Olives
+Toppings <|-- Jalapenos
+Toppings <|-- Mushrooms
+
+Toppings o-- "1" Pizza : wraps
+
+@enduml
+
