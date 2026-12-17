@@ -1,0 +1,74 @@
+
+@startuml
+
+' Base Component
+abstract class Beverage {
+    {abstract} +getDescription() : string
+    {abstract} +cost() : double
+}
+
+' Abstract Decorator
+abstract class CondimentsDecorator {
+    +wrappedObject : Beverage*
+    +CondimentsDecorator(b : Beverage*)
+    {abstract} +getDescription() : string
+    {abstract} +cost() : double
+}
+
+' Concrete Beverages
+class Espresso {
+    +getDescription() : string
+    +cost() : double
+}
+
+class HouseBlend {
+    +getDescription() : string
+    +cost() : double
+}
+
+class Decaf {
+    +getDescription() : string
+    +cost() : double
+}
+
+' Concrete Decorators
+class Milk {
+    +Milk(b : Beverage*)
+    +getDescription() : string
+    +cost() : double
+}
+
+class Mocha {
+    +Mocha(b : Beverage*)
+    +getDescription() : string
+    +cost() : double
+}
+
+class Soy {
+    +Soy(b : Beverage*)
+    +getDescription() : string
+    +cost() : double
+}
+
+class Chip {
+    +Chip(b : Beverage*)
+    +getDescription() : string
+    +cost() : double
+}
+
+' Inheritance Relationships
+Beverage <|-- CondimentsDecorator
+Beverage <|-- Espresso
+Beverage <|-- HouseBlend
+Beverage <|-- Decaf
+
+CondimentsDecorator <|-- Milk
+CondimentsDecorator <|-- Mocha
+CondimentsDecorator <|-- Soy
+CondimentsDecorator <|-- Chip
+
+' Composition / Wrapping Relationship
+CondimentsDecorator o--> Beverage : wraps
+
+@enduml
+
