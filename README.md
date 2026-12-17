@@ -5,7 +5,7 @@ A collection of Low-Level Design concepts, design patterns, and machine coding p
 ## Design Patterns
 
 - [X] Strategy
-- [ ] Observer
+- [X] Observer
 - [ ] Factory
 - [ ] Singleton
 - [ ] Decorator
