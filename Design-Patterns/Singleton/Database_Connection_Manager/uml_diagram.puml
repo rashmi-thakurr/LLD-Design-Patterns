@@ -1,0 +1,43 @@
+
+@startuml DatabaseConnectionManager
+
+class DatabaseConnectionManager {
+    - connected : bool
+
+    - DatabaseConnectionManager()
+    - DatabaseConnectionManager(other : DatabaseConnectionManager&) = delete
+    - operator=(other : DatabaseConnectionManager&) : DatabaseConnectionManager& = delete
+    - DatabaseConnectionManager(other : DatabaseConnectionManager&&) = delete
+    - operator=(other : DatabaseConnectionManager&&) : DatabaseConnectionManager& = delete
+
+    + {static} getInstance() : DatabaseConnectionManager&
+    + connect() : void
+    + disconnect() : void
+    + executeQuery(query : string) : void
+    + isConnected() : bool
+}
+
+class App_A {
+    + execute(query : string) : void
+}
+
+class App_B {
+    + execute(query : string) : void
+}
+
+App_A ..> DatabaseConnectionManager : uses
+App_B ..> DatabaseConnectionManager : uses
+
+note right of DatabaseConnectionManager
+    Singleton Pattern
+
+    - Private constructor
+    - Meyers' Singleton
+    - Lazy initialization
+    - Thread-safe initialization
+    - Copy and move operations deleted
+    - Maintains connection state
+end note
+
+@enduml
+
