@@ -1,0 +1,46 @@
+
+@startuml LoggerSystem
+
+class Logger {
+    - info : vector<string>
+    - warning : vector<string>
+    - error : vector<string>
+
+    - Logger()
+    - Logger(other : Logger&) = delete
+    - operator=(other : Logger&) : Logger& = delete
+
+    + {static} getInstance() : Logger*
+    + log(message : string, level : string) : void
+}
+
+class App_A {
+    - name : string
+
+    + App_A(new_name : string)
+    + log(message : string, level : string) : void
+}
+
+class App_B {
+    - name : string
+
+    + App_B(new_name : string)
+    + log(message : string, level : string) : void
+}
+
+App_A ..> Logger : uses getInstance()
+App_B ..> Logger : uses getInstance()
+
+note right of Logger
+  Singleton Pattern
+
+  - Private constructor
+  - Static getInstance()
+  - Lazy initialization
+  - Copy constructor deleted
+  - Copy assignment deleted
+  - Only one instance
+end note
+
+@enduml
+
