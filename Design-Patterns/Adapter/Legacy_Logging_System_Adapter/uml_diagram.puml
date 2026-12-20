@@ -1,0 +1,24 @@
+```plantuml
+@startuml
+
+interface Logger {
+    +log(message: string, level: string): void
+}
+
+class LegacyLogger {
+    +writeInfo(message: string): void
+    +writeWarning(message: string): void
+    +writeError(message: string): void
+}
+
+class LegacyLogger_Adapter {
+    -l: LegacyLogger*
+    +LegacyLogger_Adapter(logger: LegacyLogger*)
+    +log(message: string, level: string): void
+}
+
+Logger <|.. LegacyLogger_Adapter
+LegacyLogger_Adapter --> LegacyLogger
+
+@enduml
+```
