@@ -1,0 +1,80 @@
+
+@startuml
+title Smart Home Remote Control - Command Pattern
+
+interface Command {
+    +execute() : void
+    +undo() : void
+}
+
+class Light {
+    +on() : void
+    +off() : void
+}
+
+class Fan {
+    +on() : void
+    +off() : void
+}
+
+class LightOnCommand {
+    -l : Light*
+    +LightOnCommand(light : Light*)
+    +execute() : void
+    +undo() : void
+}
+
+class LightOffCommand {
+    -l : Light*
+    +LightOffCommand(light : Light*)
+    +execute() : void
+    +undo() : void
+}
+
+class FanOnCommand {
+    -f : Fan*
+    +FanOnCommand(fan : Fan*)
+    +execute() : void
+    +undo() : void
+}
+
+class FanOffCommand {
+    -f : Fan*
+    +FanOffCommand(fan : Fan*)
+    +execute() : void
+    +undo() : void
+}
+
+class NoCommand {
+    +execute() : void
+    +undo() : void
+}
+
+class RemoteControl {
+    -slots : vector<Command*>
+    -slotsNum : int
+    -lastCommand : Command*
+    -noCommand : NoCommand*
+    +RemoteControl(n : int)
+    +assignCommandToASlot(i : int, c : Command*) : void
+    +onButtonPressed(i : int) : void
+    +undoCommand() : void
+}
+
+Command <|.. LightOnCommand
+Command <|.. LightOffCommand
+Command <|.. FanOnCommand
+Command <|.. FanOffCommand
+Command <|.. NoCommand
+
+LightOnCommand --> Light : receiver
+LightOffCommand --> Light : receiver
+FanOnCommand --> Fan : receiver
+FanOffCommand --> Fan : receiver
+
+RemoteControl o--> Command : slots
+RemoteControl --> Command : lastCommand
+RemoteControl --> NoCommand : noCommand
+
+@enduml
+
