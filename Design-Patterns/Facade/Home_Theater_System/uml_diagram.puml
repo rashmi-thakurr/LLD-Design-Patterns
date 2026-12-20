@@ -1,0 +1,43 @@
+
+@startuml
+
+class DVDPlayer {
+    +on() : void
+    +play(movie : string) : void
+    +off() : void
+}
+
+class Projector {
+    +on() : void
+    +off() : void
+}
+
+class SoundSystems {
+    +on() : void
+    +setVolume(level : int) : void
+    +off() : void
+}
+
+class Lights {
+    +on() : void
+    +dim(level : int) : void
+}
+
+class HomeTheaterFacade {
+    -dvdplayer : DVDPlayer*
+    -projector : Projector*
+    -soundsystems : SoundSystems*
+    -lights : Lights*
+
+    +HomeTheaterFacade(d : DVDPlayer*, p : Projector*, s : SoundSystems*, l : Lights*)
+    +watchMovie(movie : string) : void
+    +endMovie() : void
+}
+
+HomeTheaterFacade --> DVDPlayer : uses
+HomeTheaterFacade --> Projector : uses
+HomeTheaterFacade --> SoundSystems : uses
+HomeTheaterFacade --> Lights : uses
+
+@enduml
+
