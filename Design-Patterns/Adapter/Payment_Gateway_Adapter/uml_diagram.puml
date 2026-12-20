@@ -1,0 +1,33 @@
+
+@startuml
+
+interface PaymentProcessor {
+    +pay(amount: int): void
+}
+
+class Razorpay {
+    +makePayment(amount: int): void
+}
+
+class Paypal {
+    +sendPayment(amount: int): void
+}
+
+class Razorpay_PaymentProcessorAdapter {
+    -razorpay: Razorpay*
+    +pay(amount: int): void
+}
+
+class Paypal_PaymentProcessorAdapter {
+    -paypal: Paypal*
+    +pay(amount: int): void
+}
+
+PaymentProcessor <|.. Razorpay_PaymentProcessorAdapter
+PaymentProcessor <|.. Paypal_PaymentProcessorAdapter
+
+Razorpay_PaymentProcessorAdapter --> Razorpay
+Paypal_PaymentProcessorAdapter --> Paypal
+
+@enduml
+
