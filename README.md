@@ -14,6 +14,8 @@ A collection of Low-Level Design concepts, design patterns, and machine coding p
 - [ ] State
 - [X] Command
 - [X] Facade
+- [ ] Template Method
+- [ ] Iterator And Composite Pattern
 
 ## LLD Problems
 
@@ -24,6 +26,9 @@ A collection of Low-Level Design concepts, design patterns, and machine coding p
 - [ ] Library Management System
 - [ ] Food Delivery System
 - [ ] ATM Machine
+- [ ] Vending Machine
+- [ ] Logging Framework
+- [ ] Chess Game
 
 ## Language
 C++
