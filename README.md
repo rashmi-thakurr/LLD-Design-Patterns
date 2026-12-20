@@ -13,7 +13,7 @@ A collection of Low-Level Design concepts, design patterns, and machine coding p
 - [ ] Builder
 - [ ] State
 - [ ] Command
-- [ ] Facade
+- [X] Facade
 
 ## LLD Problems
 
