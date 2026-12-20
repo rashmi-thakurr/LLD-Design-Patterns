@@ -1,0 +1,41 @@
+
+@startuml
+
+class CPU {
+    +freeze() : void
+    +jump(position : int) : void
+    +execute() : void
+    +shutDown() : void
+}
+
+class Memory {
+    +load(position : int, data : string) : void
+}
+
+class HardDrive {
+    +read(sector : int, size : int) : pair<int, string>
+}
+
+class PowerSupply {
+    +powerOn() : void
+    +powerOff() : void
+}
+
+class ComputerFacade {
+    -cpu : CPU*
+    -memory : Memory*
+    -hardDrive : HardDrive*
+    -powerSupply : PowerSupply*
+
+    +ComputerFacade(c : CPU*, m : Memory*, h : HardDrive*, p : PowerSupply*)
+    +startComputer() : void
+    +shutDownComputer() : void
+}
+
+ComputerFacade --> CPU : uses
+ComputerFacade --> Memory : uses
+ComputerFacade --> HardDrive : uses
+ComputerFacade --> PowerSupply : uses
+
+@enduml
+
