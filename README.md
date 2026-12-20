@@ -12,7 +12,7 @@ A collection of Low-Level Design concepts, design patterns, and machine coding p
 - [X] Adapter
 - [ ] Builder
 - [ ] State
-- [ ] Command
+- [X] Command
 - [X] Facade
 
 ## LLD Problems
