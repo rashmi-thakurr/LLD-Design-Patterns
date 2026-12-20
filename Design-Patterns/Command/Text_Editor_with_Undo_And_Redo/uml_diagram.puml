@@ -1,0 +1,74 @@
+
+@startuml
+title Text Editor with Undo/Redo - Command Pattern
+
+interface Command {
+    +execute() : void
+    +undo() : void
+}
+
+class NoCommand {
+    +execute() : void
+    +undo() : void
+}
+
+class TextEditor {
+    -text : string
+    +TextEditor()
+    +insert(position : int, substring : string) : void
+    +del(position : int, numOfCharsToDelete : int) : void
+    +replace(position : int, substring : string) : void
+    +getText() : string
+}
+
+class InsertCommand {
+    -t : TextEditor*
+    -s : string
+    -pos : int
+    +InsertCommand(texteditor : TextEditor*, substring : string, position : int)
+    +execute() : void
+    +undo() : void
+}
+
+class DeleteCommand {
+    -t : TextEditor*
+    -oldText : string
+    -pos : int
+    -n : int
+    +DeleteCommand(texteditor : TextEditor*, num : int, position : int)
+    +execute() : void
+    +undo() : void
+}
+
+class ReplaceCommand {
+    -t : TextEditor*
+    -oldText : string
+    -newText : string
+    -pos : int
+    +ReplaceCommand(texteditor : TextEditor*, substring : string, position : int)
+    +execute() : void
+    +undo() : void
+}
+
+class CommandManager {
+    -undoStack : stack<Command*>
+    -redoStack : stack<Command*>
+    +executeCommand(c : Command*) : void
+    +undo() : void
+    +redo() : void
+}
+
+Command <|.. NoCommand
+Command <|.. InsertCommand
+Command <|.. DeleteCommand
+Command <|.. ReplaceCommand
+
+InsertCommand --> TextEditor : receiver
+DeleteCommand --> TextEditor : receiver
+ReplaceCommand --> TextEditor : receiver
+
+CommandManager o--> "0..*" Command : undoStack
+CommandManager o--> "0..*" Command : redoStack
+
+@enduml
+
