@@ -7,12 +7,13 @@ A collection of Low-Level Design concepts, design patterns, and machine coding p
 - [X] Strategy
 - [X] Observer
 - [ ] Factory
-- [ ] Singleton
-- [ ] Decorator
-- [ ] Adapter
+- [X] Singleton
+- [X] Decorator
+- [X] Adapter
 - [ ] Builder
 - [ ] State
 - [ ] Command
+- [ ] Facade
 
 ## LLD Problems
 
