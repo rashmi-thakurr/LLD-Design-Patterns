@@ -1,0 +1,49 @@
+
+@startuml
+
+abstract class Document {
+    +create() : void
+}
+
+class WordDocument {
+    +create() : void
+}
+
+class PDFDocument {
+    +create() : void
+}
+
+class ExcelDocument {
+    +create() : void
+}
+
+abstract class DocumentCreator {
+    +createDocument() : Document*
+}
+
+class WordCreator {
+    +createDocument() : Document*
+}
+
+class PDFCreator {
+    +createDocument() : Document*
+}
+
+class ExcelCreator {
+    +createDocument() : Document*
+}
+
+Document <|-- WordDocument
+Document <|-- PDFDocument
+Document <|-- ExcelDocument
+
+DocumentCreator <|-- WordCreator
+DocumentCreator <|-- PDFCreator
+DocumentCreator <|-- ExcelCreator
+
+WordCreator ..> WordDocument : creates
+PDFCreator ..> PDFDocument : creates
+ExcelCreator ..> ExcelDocument : creates
+
+@enduml
+
